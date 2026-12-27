@@ -11,17 +11,17 @@ I wanted to process ECG, EMG, and EEG one sample at a time, with the same code o
 
 ## What it does
 
-The ECG pipeline is a Pan-Tompkins detector that reports R peaks, heart rate, RMSSD, and SDNN. EMG goes through rectification, a 100 ms RMS envelope, and onset/offset detection. EEG computes absolute and relative band powers from delta to gamma over a sliding window. Each pipeline flags saturation, flatlines, and non-finite input.
+The ECG pipeline is a Pan-Tompkins detector that reports R peaks, heart rate, RMSSD, and SDNN. Since v1.1.0, `hrv()` also computes RMSSD and SDNN without the intervals next to ectopic or misdetected beats (it is not suitable for atrial fibrillation), and `quality()` rates from 0 to 1 how far recent beats can be trusted. EMG goes through rectification, a 100 ms RMS envelope, and onset/offset detection. EEG computes absolute and relative band powers from delta to gamma over a sliding window. Each pipeline flags saturation, flatlines, and non-finite input.
 
 ## Memory and portability
 
 The core is header-only C++20. All state lives inline in fixed-size arrays, and filter coefficients are computed once in `configure()`. The per-sample methods are `noexcept` and never touch the heap, and the headers build with `-fno-exceptions -fno-rtti`.
 
-A thin C99 API exposes the same pipelines through opaque handles, which also makes it usable from Python via `ctypes`. C callers can supply their own memory for a handle, and a build option removes every allocating function. The default sample type is `double`, with `float` versions for chips without a double-precision FPU. On a Cortex-M4F build, the ECG object shrinks from 25.8 KB to 13.4 KB in single precision.
+A thin C99 API exposes the same pipelines through opaque handles, which also makes it usable from Python via `ctypes`. C callers can supply their own memory for a handle, and a build option removes every allocating function. The default sample type is `double`, with `float` versions for chips without a double-precision FPU. On a Cortex-M4F build, the ECG object shrinks from 26.6 KB to 13.9 KB in single precision.
 
 ## Accuracy
 
-On the latest `main` CI run, the maximum absolute errors against SciPy and NumPy were 1.485e-14 for the Butterworth bandpass, 9.992e-16 and 6.661e-16 for the 50 Hz and 60 Hz notches, 4.291e-14 for the EMG envelope, and 3.638e-12 for EEG band powers.
+In CI, the maximum absolute errors against SciPy and NumPy were 1.485e-14 for the Butterworth bandpass, 9.992e-16 and 6.661e-16 for the 50 Hz and 60 Hz notches, 4.291e-14 for the EMG envelope, and 3.638e-12 for EEG band powers.
 
 Across all 48 records of the MIT-BIH Arrhythmia Database, the ECG detector reaches 99.67% sensitivity and 99.81% positive predictivity, matching beats within ±150 ms. The `float` pipeline misses and falsely detects exactly as many beats. The first version scored 98.86% and 95.02% on the same data, which is a good reminder that clean synthetic signals hide a lot.
 
@@ -31,11 +31,11 @@ These are desktop measurements on an Intel Xeon virtual machine, as recorded in 
 
 | Pipeline | C++ p50 | C++ samples/s | Python p50 | Python samples/s | Throughput ratio |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| ECG | 70 ns | 8,388,000 | 37,487 ns | 24,841 | 338× |
-| EMG | 66 ns | 9,851,000 | 35,258 ns | 26,448 | 372× |
-| EEG (256-pt FFT, hop 128) | 57 ns | 8,798,000 | 500 ns | 1,111,929 | 7.9× |
+| ECG | 68 ns | 8,420,000 | 35,461 ns | 26,173 | 322× |
+| EMG | 64 ns | 10,212,000 | 35,387 ns | 26,273 | 389× |
+| EEG (256-pt FFT, hop 128) | 41 ns | 10,291,000 | 498 ns | 1,131,680 | 9.1× |
 
-This is not a like-for-like comparison. The Python baseline runs SciPy/NumPy sample by sample, and its ECG loop does filtering and integration only, without peak detection. The C++ medians also hide the expensive samples: an ECG beat takes about 816 ns and an EEG FFT hop about 2,879 ns (medians for those samples). Size a real-time budget from those.
+This is not a like-for-like comparison. The Python baseline runs SciPy/NumPy sample by sample, and its ECG loop does filtering and integration only, without peak detection. The C++ medians also hide the expensive samples: an ECG beat takes about 995 ns and an EEG FFT hop about 2,823 ns (medians for those samples). Size a real-time budget from those.
 
 ## Building it with AI coding agents
 
