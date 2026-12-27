@@ -29,7 +29,7 @@ Across all 48 records of the MIT-BIH Arrhythmia Database, the ECG detector reach
 
 These are desktop measurements on an Intel Xeon virtual machine, as recorded in the README:
 
-| Pipeline | C++ p50 | C++ samples/s | Python p50 | Python samples/s | Ratio |
+| Pipeline | C++ p50 | C++ samples/s | Python p50 | Python samples/s | Throughput ratio |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | ECG | 70 ns | 8,388,000 | 37,487 ns | 24,841 | 338× |
 | EMG | 66 ns | 9,851,000 | 35,258 ns | 26,448 | 372× |
