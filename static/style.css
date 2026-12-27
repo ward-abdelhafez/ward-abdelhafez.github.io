@@ -1,0 +1,100 @@
+/* Colours come from ECG paper: a rose grid with blue ink. */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #1c2030;
+  --muted: #5a6075;
+  --link: #1f3fa8;
+  --rule: #dcb4bf;
+  --mm: #fae9ed;
+  --cm: #f1cbd4;
+  --code: #f6f1f4;
+}
+/* The dark values appear twice: once for the system setting, once for the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #171926;
+    --ink: #e4e6f0;
+    --muted: #a3a9bf;
+    --link: #a9bdff;
+    --rule: #67455a;
+    --mm: #211f2e;
+    --cm: #3a2b3d;
+    --code: #222537;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #171926;
+  --ink: #e4e6f0;
+  --muted: #a3a9bf;
+  --link: #a9bdff;
+  --rule: #67455a;
+  --mm: #211f2e;
+  --cm: #3a2b3d;
+  --code: #222537;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 43rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+main:focus { outline: none; }
+.skip { position: absolute; left: -999rem; padding: 0.5rem 1rem; background: var(--bg); }
+.skip:focus { left: 0.5rem; top: 0.5rem; z-index: 1; }
+
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem); letter-spacing: -0.015em; }
+h2 { margin: 2.75rem 0 0.75rem; font-size: 1.375rem; }
+h3 { margin: 2rem 0 0.5rem; font-size: 1.0625rem; }
+p, ul, ol, pre, blockquote, .scroll { margin: 0 0 1.25rem; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; padding-block: 0.75rem; }
+.home { font-weight: 700; color: inherit; text-decoration: none; }
+nav, footer { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
+header a, header button, footer a { padding-block: 0.5rem; }
+button { border: 0; padding-inline: 0; background: none; color: var(--link); font: inherit; text-decoration: underline 1px; text-underline-offset: 0.18em; cursor: pointer; }
+button:hover { text-decoration-thickness: 2px; }
+main { padding-block: 2.5rem 1.5rem; }
+footer { padding-block: 1rem 2.5rem; font-size: 0.9375rem; }
+
+.ecg { display: block; }
+.ecg .mm, .ecg .cm, .ecg .trace, .ecg .tick { fill: none; }
+.ecg .mm { stroke: var(--mm); }
+.ecg .cm { stroke: var(--cm); }
+.ecg .trace { stroke: var(--link); stroke-width: 1.75; stroke-linejoin: round; }
+.ecg .tick { stroke: var(--ink); stroke-width: 1.5; }
+.ecg .rr { fill: var(--muted); font-size: 0.75rem; text-anchor: middle; }
+
+.lede { font-size: 1.1875rem; line-height: 1.55; }
+.list { padding: 0; list-style: none; }
+.list li { margin-bottom: 1.5rem; }
+.list h3 { margin: 0 0 0.2rem; }
+.list p { margin: 0; }
+.list time, .byline { color: var(--muted); font-size: 0.9375rem; }
+.byline { margin-bottom: 2rem; }
+
+code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; background: var(--code); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { overflow-x: auto; padding: 1rem; background: var(--code); line-height: 1.5; }
+pre code { padding: 0; background: none; }
+img { max-width: 100%; height: auto; }
+blockquote { padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; min-width: 100%; font-size: 0.875rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.5rem 0 0.5rem 1rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: bottom; }
+th:first-child, td:first-child { padding-left: 0; }
+td:first-child { min-width: 7rem; }
+td + td { white-space: nowrap; }
+
+@media print { header, footer, .skip { display: none; } }

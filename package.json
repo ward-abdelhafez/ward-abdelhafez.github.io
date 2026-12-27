@@ -1,0 +1,16 @@
+{
+  "name": "ward-blog",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^15.2.2",
+    "yaml": "^2.9.1"
+  }
+}
